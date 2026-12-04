@@ -1,55 +1,121 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My First Website</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    
+
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>Welcome to My Website</h1>
+    <main class="container">
+        
+        <section class="introduction">
+            
+            <h1>Welcome to My Website</h1>
+            
+            <div class="hero">
+                
+                <p class="hero-greeting">
+                    HELLO, WELCOME TO MY PERSONAL SPACE
+                </p>
+                
+                <h2>
+                    Hi, I'm <span>Faqih.</span>
+                </h2>
+                
+                <p class="hero-description">
+                    I love Watching movies and enjoys 
+                    discovering new things. piacere!
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#favorite-movies" class="hero-btn primary">
+                        Explore My Movies
+                    </a>
+                    
+                    <a href="#about-me" class="hero-btn secondary">
+                        About Me
+                    </a>
+                </div>
+            </div>
+        
+        </section>
 
-    <p>
-        Hello! My name is Faqih.
-        I am learning web development. piacere!
-    </p>
+        <section class="interests">
+            <h2>My Interests</h2>
 
-    <h2>My Interests</h2>
+            <ul>
+                <li>Watching Movies</li>
+                <li>Reading</li>
+                <li>Listening Music</li>
+            </ul>
+        </section>
 
-    <ul>
-        <li>Watching Movies</li>
-        <li>Reading</li>
-        <li>Listening Music</li>
-    </ul>
+        <section class="movies" id="favorite-movies">
+            <h2>My Favorite Movies</h2>
 
-    <h2>My Favorit Movies</h2>
+            <div class="movie-row">
 
-    <ol>
-        <li>1.Amadeus(1984)</li>
-        <li>2.La la land</li>
-        <li>3.About Time</li>
-    </ol>
+                <div class="movie-card" tabindex="0">
+                    <img src="posters/amadeus.jpg"
+                         alt="Amadeus Movie Poster">
+                    <h3>Amadeus (1984)</h3>
+                </div>
 
-    <h2>My Favorite Website for Watching Movies</h2>
+                <div class="movie-card" tabindex="0">
+                    <img src="posters/la-la-land.jpg"
+                         alt="La La Land Movie Poster">
+                    <h3>La La Land (2016)</h3>
+                </div>
 
-    <a href="https://www.netflix.com">
-        Visit Netflix
-    </a>
+                <div class="movie-card" tabindex="0">
+                    <img src="posters/about-time.jpg"
+                         alt="About Time Movie Poster">
+                    <h3>About Time (2013)</h3>
+                </div>
 
-    <h2>My Photo</h2>
+            </div>
+        </section>
 
-    <img src="https://photos.fife.usercontent.google.com/pw/AP1GczMQ61HHKG6_FJiaho9QoASrMOVfFrHYLKEhWNSSmOjc4vH-LpiuplaRSQ=w685-h913-s-no-gm?authuser=1"
-        alt="My profile photo">
+        <section class="favorite-website">
+            <h2>My Favorite Website for Watching Movies</h2>
 
-    <h2>Contact Me</h2>
+            <a href="https://www.netflix.com" target="_blank">
+                Visit Netflix
+            </a>
+        </section>
 
-    <input type="text" placeholder="Your name">
-    <button>Submit</button>
+        <section class="my-photo" id="about-me">
+            <h2>My Photo</h2>
+
+            <img
+                src="https://photos.fife.usercontent.google.com/pw/AP1GczMQ61HHKG6_FJiaho9QoASrMOVfFrHYLKEhWNSSmOjc4vH-LpiuplaRSQ=w685-h913-s-no-gm?authuser=1"
+                alt="My profile photo">
+        </section>
+
+        <section class="contact">
+            <h2>Contact Me</h2>
+
+            <input type="text" placeholder="Your name">
+            <button type="button">Submit</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Faqih. All Rights Reserved.</p>
+    </footer>
 
 </body>
+</html>
+
 </html>
