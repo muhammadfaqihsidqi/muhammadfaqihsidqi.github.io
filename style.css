@@ -730,7 +730,7 @@ footer {
 }
 
 .gallery-item.tall { grid-row: span 2; }
-.gallery-item.wide { grid-column: span 2,5; }
+.gallery-item.wide { grid-column: span 2; }
 
 .gallery-item img {
     width: 100%;
