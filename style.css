@@ -729,7 +729,7 @@ footer {
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
 }
 
-.gallery-item.tall { grid-row: span 2; }
+.gallery-item.tall { grid-row: span 3; }
 .gallery-item.wide { grid-column: span 3; }
 
 .gallery-item img {
