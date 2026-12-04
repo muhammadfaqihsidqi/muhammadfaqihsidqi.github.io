@@ -1,7 +1,49 @@
 body {
   background-color: #000957;
+  color: #FFEB00;
+  font-family: 'Nunito', sans-serif;
+  padding: 20px;
 }
 
 h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(45px, 8vw, 90px);
+  font-weight: 700;
+  text-align: center;
   color: #FFEB00;
+  margin: 40px auto;
+  line-height: 1.1;
+}
+
+h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    color: #FFEB00;
+}
+
+p, li {
+    font-family: 'Nunito', sans-serif;
+    color: #FFEB00;
+}
+
+a {
+    color: #FFEB00;
+}
+
+a:hover {
+    color: white;
+}
+
+img {
+    max-width: 200px;
+    border-radius: 10px;
+}
+
+button {
+    background-color: #FFEB00;
+    color: #000957;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
 }
