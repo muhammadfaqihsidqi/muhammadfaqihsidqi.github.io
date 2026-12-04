@@ -50,7 +50,12 @@
         const note  = document.getElementById('music-note');
         const idOf  = s => (s.match(/track\/([A-Za-z0-9]+)/) || [])[1];
 
-        let ctrl = null, pending = null;
+        let ctrl = null, pending = null, isPlaying = false, timer;
+
+        function showNote(text) {
+            note.hidden = false;
+            note.textContent = text;
+        }
 
         function play(el) {
             items.forEach(i => i.classList.remove('playing'));
@@ -58,27 +63,55 @@
 
             const id = idOf(el.dataset.spotify);
             if (!id) {
-                note.hidden = false;
-                note.textContent = 'Link Spotify untuk lagu ini belum diisi di index.html.';
+                showNote('Link Spotify untuk lagu ini belum diisi di index.html.');
                 return;
             }
             note.hidden = true;
 
             const uri = 'spotify:track:' + id;
-            if (ctrl) { ctrl.loadUri(uri); ctrl.play(); }
-            else      { pending = uri; }
+            if (!ctrl) { pending = uri; return; }
+
+            // tunggu lagu baru selesai dimuat, baru diputar
+            const onReady = () => {
+                ctrl.removeListener('ready', onReady);
+                ctrl.play();
+            };
+            ctrl.addListener('ready', onReady);
+            ctrl.loadUri(uri);
+
+            // kalau 2.5 detik belum berbunyi, beri petunjuk
+            isPlaying = false;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+                if (!isPlaying) {
+                    showNote('Jika belum berbunyi, tekan tombol ▶ di pemutar Spotify di bawah (browser memblokir putar otomatis). Lagu penuh hanya untuk yang login Spotify.');
+                }
+            }, 2500);
         }
 
         items.forEach(el => el.addEventListener('click', () => play(el)));
 
         window.onSpotifyIframeApiReady = IFrameAPI => {
             const firstId = idOf(items[0].dataset.spotify) || '0RO9W1xJoUEpq5MEelddFb';
+
             IFrameAPI.createController(
                 document.getElementById('spotify-embed'),
                 { uri: 'spotify:track:' + firstId, width: '100%', height: 80 },
                 c => {
                     ctrl = c;
-                    if (pending) { c.loadUri(pending); c.play(); pending = null; }
+
+                    c.addListener('playback_update', e => {
+                        isPlaying = !e.data.isPaused;
+                        if (isPlaying) note.hidden = true;
+                    });
+
+                    if (pending) {
+                        const uri = pending;
+                        pending = null;
+                        const onReady = () => { c.removeListener('ready', onReady); c.play(); };
+                        c.addListener('ready', onReady);
+                        c.loadUri(uri);
+                    }
                 }
             );
         };
