@@ -23,7 +23,6 @@ body {
     min-height: 100vh;
 }
 
-
 body::before,
 body::after {
     content: "";
@@ -32,7 +31,6 @@ body::after {
     pointer-events: none;
     z-index: -1;
 }
-
 
 body::before {
     background-image:
@@ -51,7 +49,6 @@ body::before {
     opacity: 0.65;
     animation: starsTwinkle 5s ease-in-out infinite alternate;
 }
-
 
 body::after {
     background-image:
@@ -83,34 +80,15 @@ body::after {
     animation: glowingStars 4s ease-in-out infinite alternate;
 }
 
-
 @keyframes starsTwinkle {
-    from {
-        opacity: 0.3;
-    }
-
-    to {
-        opacity: 0.85;
-    }
+    from { opacity: 0.3; }
+    to   { opacity: 0.85; }
 }
 
 @keyframes glowingStars {
-    from {
-        opacity: 0.2;
-    }
-
-    to {
-        opacity: 0.9;
-    }
+    from { opacity: 0.2; }
+    to   { opacity: 0.9; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    body::before,
-    body::after {
-        animation: none;
-    }
-}
-
 
 .container {
     max-width: 1100px;
@@ -141,262 +119,6 @@ h3 {
 }
 
 .introduction {
-    margin-bottom: 60px;
-}
-
-.introduction p {
-    font-size: 18px;
-    line-height: 1.7;
-}
-
-
-.interests {
-    margin-bottom: 80px;
-}
-
-.interests h2 {
-    margin-bottom: 30px;
-}
-
-.interest-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-
-    width: 100%;
-    margin: 30px auto;
-}
-
-.interest-card {
-    position: relative;
-    overflow: hidden;
-
-    padding: 35px 20px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.09),
-        rgba(255, 255, 255, 0.025)
-    );
-
-    border: 1px solid rgba(255, 235, 0, 0.22);
-    border-radius: 22px;
-
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
-
-    transition: all 0.35s ease;
-}
-
-.interest-card h3 {
-    font-family: 'Nunito', sans-serif;
-    font-size: 19px;
-    font-weight: 900;
-
-    color: #FFEB00;
-    margin: 0 0 18px;
-}
-
-.interest-card p {
-    font-family: 'Nunito', sans-serif;
-    font-size: 15px;
-    line-height: 1.7;
-
-    color: #DCE3FF;
-    margin: 0;
-}
-
-.interest-card:hover {
-    transform: translateY(-8px);
-
-    border-color: rgba(255, 235, 0, 0.65);
-
-    box-shadow:
-        0 15px 35px rgba(0, 0, 0, 0.3),
-        0 0 20px rgba(255, 235, 0, 0.09);
-}
-
-@media (max-width: 800px) {
-    .interest-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .interest-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .interest-card {
-        padding: 28px 18px;
-    }
-}
-
-
-.movies {
-    margin-bottom: 60px;
-}
-
-.movie-row {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 30px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    padding: 35px 20px;
-    scroll-behavior: smooth;
-}
-
-.movie-card {
-    flex: 0 0 190px;
-    cursor: pointer;
-    position: relative;
-    z-index: 1;
-
-    transition: transform 0.35s ease;
-    transform-origin: center center;
-}
-
-.movie-card img {
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    border-radius: 10px;
-    display: block;
-
-    transition: box-shadow 0.35s ease;
-}
-
-.movie-card h3 {
-    font-size: 16px;
-    margin-top: 12px;
-}
-
-.movie-card:hover,
-.movie-card:focus-visible {
-    transform: scale(1.12);
-    z-index: 10;
-}
-
-.movie-card:hover img,
-.movie-card:focus-visible img {
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-}
-
-.favorite-website {
-    margin-bottom: 60px;
-}
-
-.favorite-website a {
-    color: #FFEB00;
-    font-weight: 800;
-    text-decoration: none;
-    font-size: 18px;
-}
-
-.favorite-website a:hover {
-    color: white;
-}
-
-.my-photo {
-    margin-bottom: 60px;
-}
-
-.my-photo img {
-    width: 200px;
-    max-width: 100%;
-    border-radius: 15px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-}
-
-.contact {
-    margin-bottom: 60px;
-}
-
-.contact input {
-    padding: 12px;
-    width: 220px;
-    max-width: 100%;
-    border: none;
-    border-radius: 6px;
-    outline: none;
-    font-family: 'Nunito', sans-serif;
-}
-
-.contact button {
-    padding: 12px 20px;
-    background-color: #FFEB00;
-    color: #000957;
-    border: none;
-    border-radius: 6px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    cursor: pointer;
-    margin-left: 5px;
-}
-
-.contact button:hover {
-    background-color: #FFD700;
-}
-
-footer {
-    border-top: 1px solid rgba(255, 235, 0, 0.3);
-    padding: 20px;
-    margin-top: 40px;
-    font-size: 14px;
-}
-
-@media (max-width: 600px) {
-
-    body {
-        padding: 20px 15px;
-    }
-
-    h1 {
-        font-size: 45px;
-    }
-
-    h2 {
-        font-size: 25px;
-    }
-
-    .movie-row {
-        justify-content: flex-start;
-        gap: 20px;
-    }
-
-    .movie-card {
-        flex-basis: 150px;
-    }
-
-    .movie-card img {
-        height: 225px;
-    }
-
-    .contact input {
-        width: 100%;
-        margin-bottom: 10px;
-    }
-
-    .contact button {
-        margin-left: 0;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .movie-card,
-    .movie-card img {
-        transition: none;
-    }
-}
-
-.introduction {
     margin-bottom: 80px;
 }
 
@@ -404,6 +126,10 @@ footer {
     margin-bottom: 15px;
 }
 
+.introduction p {
+    font-size: 18px;
+    line-height: 1.7;
+}
 
 .hero {
     position: relative;
@@ -434,7 +160,6 @@ footer {
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-
 .hero::before {
     content: "";
     position: absolute;
@@ -451,7 +176,6 @@ footer {
     filter: blur(70px);
 }
 
-
 .hero::after {
     content: "";
     position: absolute;
@@ -467,7 +191,6 @@ footer {
     background: rgba(75, 110, 255, 0.2);
     filter: blur(70px);
 }
-
 
 .hero-greeting {
     font-size: 13px;
@@ -548,7 +271,295 @@ footer {
     color: #000957;
 }
 
+.interests,
+.movies,
+.favorite-website,
+.my-photo,
+.contact {
+    padding: 30px 20px;
+    margin-bottom: 45px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.interests:hover,
+.movies:hover,
+.favorite-website:hover,
+.my-photo:hover,
+.contact:hover {
+    border-color: rgba(255, 235, 0, 0.25);
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.interests h2 {
+    margin-bottom: 30px;
+}
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+
+    width: 100%;
+    margin: 30px auto;
+}
+
+.interest-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px 20px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.09),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    border: 1px solid rgba(255, 235, 0, 0.22);
+    border-radius: 22px;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+
+    transition: all 0.35s ease;
+}
+
+.interest-card h3 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+
+    color: #FFEB00;
+    margin: 0 0 18px;
+}
+
+.interest-card p {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #DCE3FF;
+    margin: 0;
+}
+
+.interest-card:hover {
+    transform: translateY(-8px);
+
+    border-color: rgba(255, 235, 0, 0.65);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 235, 0, 0.09);
+}
+
+.movies {
+    overflow: hidden;
+}
+
+.panorama {
+    position: relative;
+    margin: 20px -20px 0;      /* melebar sampai tepi section */
+    padding-bottom: 50px;
+}
+
+.movie-row {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    gap: 30px;
+
+    /* ruang agar poster pertama & terakhir bisa berada di tengah */
+    padding: 40px calc(50% - 95px) 30px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+
+    perspective: 900px;
+    perspective-origin: 50% 50%;
+
+    /* tepi kiri-kanan memudar */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+
+.movie-row::-webkit-scrollbar {
+    display: none;
+}
+
+.movie-card {
+    --ry: 0deg;
+    --z: 0px;
+    --dim: 1;
+
+    flex: 0 0 190px;
+    scroll-snap-align: center;
+    cursor: pointer;
+
+    transform: translateZ(var(--z)) rotateY(var(--ry));
+    filter: brightness(var(--dim));
+    will-change: transform;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.movie-card h3 {
+    font-size: 16px;
+    margin-top: 12px;
+}
+
+.movie-card:hover img,
+.movie-card:focus-visible img {
+    transform: scale(1.06);
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.7),
+        0 0 18px rgba(255, 235, 0, 0.3);
+}
+
+/* dasar rak melengkung */
+.panorama::after {
+    content: "";
+    position: absolute;
+    left: -3%;
+    right: -3%;
+    bottom: 0;
+    height: 70px;
+
+    background: radial-gradient(ellipse at 50% 0%, #02051f 0%, #00031a 70%);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.5);
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* tombol panah */
+.pano-btn {
+    position: absolute;
+    top: 45%;
+    z-index: 5;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid rgba(255, 235, 0, 0.4);
+    border-radius: 50%;
+    background: rgba(0, 9, 87, 0.7);
+    color: #FFEB00;
+
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.pano-btn:hover {
+    background: #FFEB00;
+    color: #000957;
+}
+
+.pano-btn.prev { left: 12px; }
+.pano-btn.next { right: 12px; }
+
+.favorite-website a {
+    color: #FFEB00;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.favorite-website a:hover {
+    color: white;
+}
+
+.my-photo img {
+    width: 200px;
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.contact input {
+    padding: 12px;
+    width: 220px;
+    max-width: 100%;
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    font-family: 'Nunito', sans-serif;
+}
+
+.contact button {
+    padding: 12px 20px;
+    background-color: #FFEB00;
+    color: #000957;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.contact button:hover {
+    background-color: #FFD700;
+}
+
+footer {
+    border-top: 1px solid rgba(255, 235, 0, 0.3);
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+@media (max-width: 800px) {
+    .interest-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 600px) {
+
+    body {
+        padding: 20px 15px;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    /* hero */
     .hero {
         padding: 45px 18px;
         margin-top: 20px;
@@ -568,55 +579,8 @@ footer {
         flex-direction: column;
         align-items: stretch;
     }
-}
 
-
-.interests,
-.movies,
-.favorite-website,
-.my-photo,
-.contact {
-    padding: 30px 20px;
-    margin-bottom: 45px;
-
-    background: rgba(255, 255, 255, 0.035);
-
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 24px;
-
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-}
-
-
-.interests,
-.movies,
-.favorite-website,
-.my-photo,
-.contact {
-    transition:
-        border-color 0.3s ease,
-        background 0.3s ease;
-}
-
-.interests:hover,
-.movies:hover,
-.favorite-website:hover,
-.my-photo:hover,
-.contact:hover {
-    border-color: rgba(255, 235, 0, 0.25);
-    background: rgba(255, 255, 255, 0.055);
-}
-
-
-.movie-card:hover img,
-.movie-card:focus-visible img {
-    box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.6),
-        0 0 18px rgba(255, 235, 0, 0.25);
-}
-
-@media (max-width: 600px) {
+    /* section cards */
     .interests,
     .movies,
     .favorite-website,
@@ -626,7 +590,61 @@ footer {
         border-radius: 18px;
     }
 
-    .hero {
-        padding: 45px 18px;
+    /* interests */
+    .interest-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .interest-card {
+        padding: 28px 18px;
+    }
+
+    /* movies */
+    .panorama {
+        margin: 20px -12px 0;
+    }
+
+    .movie-row {
+        gap: 20px;
+        padding: 30px calc(50% - 75px) 25px;
+        perspective: 700px;
+    }
+
+    .movie-card {
+        flex-basis: 150px;
+    }
+
+    .movie-card img {
+        height: 225px;
+    }
+
+    .pano-btn {
+        display: none;      /* di HP cukup geser dengan jari */
+    }
+
+    /* contact */
+    .contact input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .contact button {
+        margin-left: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+
+    .movie-row {
+        scroll-behavior: auto;
+    }
+
+    .movie-card img {
+        transition: none;
     }
 }
