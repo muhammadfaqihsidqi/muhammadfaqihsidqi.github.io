@@ -18,7 +18,6 @@
 
     <main class="container">
 
-        <!-- ========== INTRODUCTION ========== -->
         <section class="introduction">
 
             <h1>Welcome to My Website</h1>
@@ -51,7 +50,6 @@
 
         </section>
 
-        <!-- ========== INTERESTS ========== -->
         <section class="interests">
 
             <h2>My Interests</h2>
@@ -83,7 +81,6 @@
 
         </section>
 
-        <!-- ========== FAVORITE MOVIES (PANORAMA SHELF) ========== -->
         <section class="movies" id="favorite-movies">
             <h2>My Favorite Movies</h2>
 
@@ -125,7 +122,6 @@
             </div>
         </section>
 
-        <!-- ========== FAVORITE WEBSITE ========== -->
         <section class="favorite-website">
             <h2>My Favorite Website for Watching Movies</h2>
 
@@ -134,14 +130,12 @@
             </a>
         </section>
 
-        <!-- ========== PHOTO ========== -->
         <section class="my-photo" id="about-me">
             <h2>My Photo</h2>
 
             <img src="profile.jpg" alt="My Profile Photo">
         </section>
 
-        <!-- ========== CONTACT ========== -->
         <section class="contact">
             <h2>Contact Me</h2>
 
@@ -155,13 +149,11 @@
         <p>© 2026 Faqih. All Rights Reserved.</p>
     </footer>
 
-    <!-- ========== PANORAMA SCRIPT (INFINITE LOOP) ========== -->
     <script>
         const row       = document.querySelector('.movie-row');
         const originals = [...row.querySelectorAll('.movie-card')];
-        const COPIES    = 2;   // jumlah salinan di kiri & kanan
+        const COPIES    = 2;
 
-        // ---- 1. Gandakan kartu agar bisa berputar tanpa ujung ----
         function makeClones() {
             return originals.map(card => {
                 const clone = card.cloneNode(true);
@@ -182,14 +174,13 @@
 
         const cards = [...row.querySelectorAll('.movie-card')];
 
-        // ---- 2. Efek lengkung panorama ----
         function curve() {
             const center = row.scrollLeft + row.clientWidth / 2;
             const half   = row.clientWidth / 2;
 
             cards.forEach(card => {
                 const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-                let d = (cardCenter - center) / half;   // -1 (kiri) ... 1 (kanan)
+                let d = (cardCenter - center) / half;
                 d = Math.max(-1.6, Math.min(1.6, d));
 
                 card.style.setProperty('--ry', (-d * 32) + 'deg');
@@ -198,15 +189,14 @@
             });
         }
 
-        // ---- 3. Loop: lompat diam-diam ke set tengah ----
-        const first = originals[0];                       // kartu asli pertama
+        const first = originals[0];
         const stepW = () => cards[1].offsetLeft - cards[0].offsetLeft;
-        const setW  = () => stepW() * originals.length;   // lebar satu set film
+        const setW  = () => stepW() * originals.length;
         const homeScroll = () =>
             first.offsetLeft + first.offsetWidth / 2 - row.clientWidth / 2;
 
         function jump(left) {
-            // matikan smooth & snap sebentar supaya lompatan tidak terlihat
+        
             row.style.scrollBehavior = 'auto';
             row.style.scrollSnapType = 'none';
             row.scrollLeft = left;
@@ -231,7 +221,7 @@
         row.addEventListener('scroll', () => {
             requestAnimationFrame(curve);
             clearTimeout(timer);
-            timer = setTimeout(normalize, 120);   // jalan setelah geseran berhenti
+            timer = setTimeout(normalize, 120);
         }, { passive: true });
 
         function init() {
@@ -241,7 +231,6 @@
         window.addEventListener('resize', init);
         init();
 
-        // ---- 4. Tombol panah ----
         document.querySelector('.pano-btn.prev').addEventListener('click', () => {
             row.scrollBy({ left: -stepW(), behavior: 'smooth' });
         });
@@ -249,7 +238,6 @@
             row.scrollBy({ left: stepW(), behavior: 'smooth' });
         });
 
-        // ---- 5. Keyboard (Tab / panah kiri-kanan) ----
         originals.forEach(c => c.addEventListener('focus', () => {
             c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         }));
