@@ -14,6 +14,36 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
+<script>
+    const track = document.querySelector('.gallery-track');
+    let isDown = false, startX = 0, startLeft = 0;
+
+    track.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse') return;   // di HP pakai geser jari bawaan
+        isDown = true;
+        startX = e.clientX;
+        startLeft = track.scrollLeft;
+        track.classList.add('dragging');
+    });
+
+    window.addEventListener('pointermove', e => {
+        if (!isDown) return;
+        track.scrollLeft = startLeft - (e.clientX - startX);
+    });
+
+    window.addEventListener('pointerup', () => {
+        isDown = false;
+        track.classList.remove('dragging');
+    });
+
+    document.querySelector('.gal-prev').addEventListener('click', () => {
+        track.scrollBy({ left: -420, behavior: 'smooth' });
+    });
+    document.querySelector('.gal-next').addEventListener('click', () => {
+        track.scrollBy({ left: 420, behavior: 'smooth' });
+    });
+</script>
+
 <body>
 
     <main class="container">
@@ -150,6 +180,77 @@
                         <p>Music &amp; podcasts</p>
                     </div>
                 </a>
+            
+            </div>
+        </section>
+        
+        <section class="my-photo" id="about-me">
+            <h2>Galerie</h2>
+            
+            <div class="gallery">
+                
+                <button class="pano-btn gal-prev" type="button" aria-label="Previous photos">‹</button>
+                
+                <div class="gallery-track">
+                    <figure class="gallery-item tall">
+                        <img src="gallery1.jpg" alt="Moment 1" draggable="false">
+                        <figcaption>Moment 1</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery2.jpg" alt="Moment 2" draggable="false">
+                        <figcaption>Moment 2</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery3.jpg" alt="Moment 3" draggable="false">
+                        <figcaption>Moment 3</figcaption>
+                    </figure>
+                    <figure class="gallery-item wide">
+                        <img src="gallery4.jpg" alt="Moment 4" draggable="false">
+                        <figcaption>Moment 4</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery5.jpg" alt="Moment 5" draggable="false">
+                        <figcaption>Moment 5</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery6.jpg" alt="Moment 6" draggable="false">
+                        <figcaption>Moment 6</figcaption>
+                    </figure>
+                    <figure class="gallery-item tall">
+                        <img src="gallery7.jpg" alt="Moment 7" draggable="false">
+                        <figcaption>Moment 7</figcaption>
+                    </figure>
+                    <figure class="gallery-item wide">
+                        <img src="gallery8.jpg" alt="Moment 8" draggable="false">
+                        <figcaption>Moment 8</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery9.jpg" alt="Moment 9" draggable="false">
+                        <figcaption>Moment 9</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery10.jpg" alt="Moment 10" draggable="false">
+                        <figcaption>Moment 10</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery11.jpg" alt="Moment 11" draggable="false">
+                        <figcaption>Moment 11</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="gallery12.jpg" alt="Moment 12" draggable="false">
+                        <figcaption>Moment 12</figcaption>
+                    </figure>
+                    <figure class="gallery-item tall">
+                        <img src="gallery13.jpg" alt="Moment 13" draggable="false">
+                        <figcaption>Moment 13</figcaption>
+                    </figure>
+                    <figure class="gallery-item wide">
+                        <img src="gallery14.jpg" alt="Moment 14" draggable="false">
+                        <figcaption>Moment 14</figcaption>
+                    </figure>
+                </div>
+                
+                <button class="pano-btn gal-next" type="button" aria-label="Next photos">›</button>
             
             </div>
         </section>
