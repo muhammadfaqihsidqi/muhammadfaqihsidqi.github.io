@@ -3,13 +3,114 @@
 }
 
 body {
-    background-color: #000957;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #101B65 0%,
+            #000957 55%,
+            #00052F 100%
+        );
+
     color: #FFEB00;
     font-family: 'Nunito', sans-serif;
+
     margin: 0;
     padding: 30px 20px;
     text-align: center;
+
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
 }
+
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+body::before {
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #FFFFFF 98%, transparent),
+        radial-gradient(1px 1px at 90px 80px, #FFFFFF 98%, transparent),
+        radial-gradient(2px 2px at 160px 150px, #FFEB00 98%, transparent),
+        radial-gradient(1px 1px at 230px 40px, #FFFFFF 98%, transparent),
+        radial-gradient(1px 1px at 300px 120px, #FFFFFF 98%, transparent),
+        radial-gradient(2px 2px at 370px 190px, #FFFFFF 98%, transparent),
+        radial-gradient(1px 1px at 430px 70px, #FFEB00 98%, transparent),
+        radial-gradient(1px 1px at 500px 220px, #FFFFFF 98%, transparent);
+
+    background-size: 550px 280px;
+    background-repeat: repeat;
+
+    opacity: 0.65;
+    animation: starsTwinkle 5s ease-in-out infinite alternate;
+}
+
+
+body::after {
+    background-image:
+        radial-gradient(
+            4px 4px at 100px 100px,
+            #FFFFFF 20%,
+            rgba(255, 235, 0, 0.7) 45%,
+            transparent 75%
+        ),
+        radial-gradient(
+            3px 3px at 320px 180px,
+            #FFFFFF 20%,
+            rgba(255, 255, 255, 0.5) 45%,
+            transparent 75%
+        ),
+        radial-gradient(
+            4px 4px at 450px 50px,
+            #FFEB00 20%,
+            rgba(255, 235, 0, 0.5) 45%,
+            transparent 75%
+        );
+
+    background-size: 600px 350px;
+    background-repeat: repeat;
+
+    opacity: 0.55;
+    filter: drop-shadow(0 0 6px #FFEB00);
+
+    animation: glowingStars 4s ease-in-out infinite alternate;
+}
+
+
+@keyframes starsTwinkle {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 0.85;
+    }
+}
+
+@keyframes glowingStars {
+    from {
+        opacity: 0.2;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
 
 .container {
     max-width: 1100px;
@@ -229,67 +330,70 @@ footer {
     margin-bottom: 15px;
 }
 
+
 .hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
 
     max-width: 900px;
-    margin: 25px auto 0;
-    padding: 65px 30px;
+    margin: 25px auto 80px;
+    padding: 70px 30px;
 
     text-align: center;
 
-    background:
-        radial-gradient(
-            circle at 50% 0%,
-            rgba(255, 235, 0, 0.13),
-            transparent 65%
-        ),
-        linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.08),
-            rgba(255, 255, 255, 0.015)
-        );
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.09),
+        rgba(255, 255, 255, 0.025)
+    );
 
-    border: 1px solid rgba(255, 235, 0, 0.25);
+    border: 1px solid rgba(255, 235, 0, 0.3);
     border-radius: 28px;
 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
     box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.25),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 35px rgba(255, 235, 0, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
+
 
 .hero::before {
     content: "";
     position: absolute;
     z-index: -1;
 
-    width: 280px;
-    height: 280px;
+    width: 350px;
+    height: 350px;
 
-    border: 1px solid rgba(255, 235, 0, 0.15);
+    top: -200px;
+    right: -100px;
+
     border-radius: 50%;
-
-    top: -160px;
-    right: -70px;
+    background: rgba(255, 235, 0, 0.12);
+    filter: blur(70px);
 }
+
 
 .hero::after {
     content: "";
     position: absolute;
     z-index: -1;
 
-    width: 220px;
-    height: 220px;
+    width: 300px;
+    height: 300px;
 
-    background: rgba(255, 235, 0, 0.06);
-    filter: blur(55px);
+    bottom: -200px;
+    left: -100px;
+
     border-radius: 50%;
-
-    bottom: -100px;
-    left: -50px;
+    background: rgba(75, 110, 255, 0.2);
+    filter: blur(70px);
 }
+
 
 .hero-greeting {
     font-size: 13px;
@@ -389,5 +493,66 @@ footer {
     .hero-buttons {
         flex-direction: column;
         align-items: stretch;
+    }
+}
+
+
+.interests,
+.movies,
+.favorite-website,
+.my-photo,
+.contact {
+    padding: 30px 20px;
+    margin-bottom: 45px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+
+.interests,
+.movies,
+.favorite-website,
+.my-photo,
+.contact {
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.interests:hover,
+.movies:hover,
+.favorite-website:hover,
+.my-photo:hover,
+.contact:hover {
+    border-color: rgba(255, 235, 0, 0.25);
+    background: rgba(255, 255, 255, 0.055);
+}
+
+
+.movie-card:hover img,
+.movie-card:focus-visible img {
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.6),
+        0 0 18px rgba(255, 235, 0, 0.25);
+}
+
+@media (max-width: 600px) {
+    .interests,
+    .movies,
+    .favorite-website,
+    .my-photo,
+    .contact {
+        padding: 25px 12px;
+        border-radius: 18px;
+    }
+
+    .hero {
+        padding: 45px 18px;
     }
 }
