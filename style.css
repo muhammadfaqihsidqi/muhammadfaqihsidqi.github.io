@@ -221,28 +221,91 @@ footer {
     }
 }
 
+.introduction {
+    margin-bottom: 80px;
+}
+
+.introduction h1 {
+    margin-bottom: 15px;
+}
+
 .hero {
-    max-width: 750px;
-    margin: 50px auto 80px;
-    padding: 45px 25px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    max-width: 900px;
+    margin: 25px auto 0;
+    padding: 65px 30px;
+
     text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 235, 0, 0.13),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.08),
+            rgba(255, 255, 255, 0.015)
+        );
+
+    border: 1px solid rgba(255, 235, 0, 0.25);
+    border-radius: 28px;
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 280px;
+    height: 280px;
+
+    border: 1px solid rgba(255, 235, 0, 0.15);
+    border-radius: 50%;
+
+    top: -160px;
+    right: -70px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 220px;
+    height: 220px;
+
+    background: rgba(255, 235, 0, 0.06);
+    filter: blur(55px);
+    border-radius: 50%;
+
+    bottom: -100px;
+    left: -50px;
 }
 
 .hero-greeting {
-    font-family: 'Nunito', sans-serif;
     font-size: 13px;
     font-weight: 900;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
     color: #FFEB00;
     margin-bottom: 15px;
 }
 
 .hero h2 {
     font-family: 'Fredoka', sans-serif;
-    font-size: clamp(45px, 8vw, 75px);
+    font-size: clamp(45px, 7vw, 75px);
     font-weight: 700;
-    margin: 10px 0 20px;
+
     color: #FFFFFF;
+    margin: 10px 0 20px;
 }
 
 .hero h2 span {
@@ -252,10 +315,10 @@ footer {
 .hero-description {
     max-width: 550px;
     margin: 0 auto;
-    font-family: 'Nunito', sans-serif;
+
     font-size: 18px;
     line-height: 1.8;
-    color: #E0E5FF;
+    color: #DCE3FF;
 }
 
 .hero-buttons {
@@ -263,37 +326,43 @@ footer {
     justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
-    margin-top: 30px;
+
+    margin-top: 35px;
 }
 
 .hero-btn {
     display: inline-block;
-    padding: 13px 24px;
-    border-radius: 8px;
+    padding: 14px 27px;
+
+    border-radius: 10px;
+
     font-family: 'Nunito', sans-serif;
     font-weight: 900;
     text-decoration: none;
-    transition: 0.3s ease;
+
+    transition: all 0.3s ease;
 }
 
 .hero-btn.primary {
     background-color: #FFEB00;
     color: #000957;
-}
 
-/* Secondary Button */
+    box-shadow: 0 5px 20px rgba(255, 235, 0, 0.2);
+}
 
 .hero-btn.secondary {
     border: 2px solid #FFEB00;
     color: #FFEB00;
+    background: transparent;
 }
 
 .hero-btn:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
 }
 
 .hero-btn.primary:hover {
     background-color: #FFFFFF;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
 }
 
 .hero-btn.secondary:hover {
@@ -303,16 +372,22 @@ footer {
 
 @media (max-width: 600px) {
     .hero {
-        margin: 30px auto 60px;
-        padding: 30px 10px;
+        padding: 45px 18px;
+        margin-top: 20px;
+        border-radius: 20px;
+    }
+
+    .hero-greeting {
+        font-size: 10px;
+        letter-spacing: 2px;
     }
 
     .hero-description {
         font-size: 16px;
     }
 
-    .hero-greeting {
-        font-size: 11px;
-        letter-spacing: 2px;
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
     }
 }
