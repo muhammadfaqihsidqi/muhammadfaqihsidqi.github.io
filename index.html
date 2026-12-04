@@ -44,6 +44,48 @@
     });
 </script>
 
+<script>
+    (function () {
+        const items = [...document.querySelectorAll('[data-spotify]')];
+        const note  = document.getElementById('music-note');
+        const idOf  = s => (s.match(/track\/([A-Za-z0-9]+)/) || [])[1];
+
+        let ctrl = null, pending = null;
+
+        function play(el) {
+            items.forEach(i => i.classList.remove('playing'));
+            el.classList.add('playing');
+
+            const id = idOf(el.dataset.spotify);
+            if (!id) {
+                note.hidden = false;
+                note.textContent = 'Link Spotify untuk lagu ini belum diisi di index.html.';
+                return;
+            }
+            note.hidden = true;
+
+            const uri = 'spotify:track:' + id;
+            if (ctrl) { ctrl.loadUri(uri); ctrl.play(); }
+            else      { pending = uri; }
+        }
+
+        items.forEach(el => el.addEventListener('click', () => play(el)));
+
+        window.onSpotifyIframeApiReady = IFrameAPI => {
+            const firstId = idOf(items[0].dataset.spotify) || '0RO9W1xJoUEpq5MEelddFb';
+            IFrameAPI.createController(
+                document.getElementById('spotify-embed'),
+                { uri: 'spotify:track:' + firstId, width: '100%', height: 80 },
+                c => {
+                    ctrl = c;
+                    if (pending) { c.loadUri(pending); c.play(); pending = null; }
+                }
+            );
+        };
+    })();
+</script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+    
 <body>
 
     <main class="container">
@@ -152,6 +194,97 @@
             </div>
         </section>
         
+        <section class="music">
+            <h2>My Favorite Music</h2>
+            
+            <div class="music-panel">
+                
+                <div class="music-featured">
+                    <img class="music-cover-big" src="music1.jpg" alt="While My Guitar Gently Weeps cover">
+                    <div class="featured-text">
+                        <p class="featured-label">LAGU FAVORIT NO. 1</p>
+                        <h3 class="featured-title">While My Guitar Gently Weeps</h3>
+                        <p class="featured-meta">The Beatles • The Beatles (White Album) • 1968</p>
+                        <button class="featured-play" type="button" aria-label="Putar lagu"
+                            data-spotify="https://open.spotify.com/intl-id/track/389QX9Q1eUOEZ19vtzzI9O?si=bb2806ed06af4c43">▶</button>
+                    </div>
+                </div>
+                
+                <div class="track-list">
+                    
+                    <button class="track" type="button"
+                        data-spotify="https://open.spotify.com/intl-id/track/0RO9W1xJoUEpq5MEelddFb?si=2f8a09a5dfaa49ce">
+                        <span class="track-num">2</span>
+                        <img src="music2.jpg" alt="">
+                        <span class="track-text">
+                            <span class="track-title">Stairway to Heaven</span>
+                            <span class="track-artist">Led Zeppelin</span>
+                        </span>
+                        <span class="track-album">Led Zeppelin IV</span>
+                    </button>
+                    
+                    <button class="track" type="button"
+                        data-spotify="https://open.spotify.com/intl-id/track/0Wa5Q145xoXkfhaCRgA67U?si=687b182a34e84e10">
+                        <span class="track-num">3</span>
+                        <img src="music3.jpg" alt="">
+                        <span class="track-text">
+                            <span class="track-title">Kashmir</span>
+                            <span class="track-artist">Led Zeppelin</span>
+                        </span>
+                        <span class="track-album">Physical Graffiti</span>
+                    </button>
+                    
+                    <button class="track" type="button"
+                        data-spotify="https://open.spotify.com/intl-id/track/1AGridgU0QAWZykQReGWk5?si=9c86bb5f53fc487d">
+                        <span class="track-num">4</span>
+                        <img src="music4.jpg" alt="">
+                        <span class="track-text">
+                            <span class="track-title">All Things Must Pass</span>
+                            <span class="track-artist">George Harrison</span>
+                        </span>
+                        <span class="track-album">All Things Must Pass</span>
+                    </button>
+                    
+                    <button class="track" type="button"
+                        data-spotify="https://open.spotify.com/intl-id/track/0KZodeWxqxd88F9wY1cqgs?si=ef06dac1305a4200">
+                        <span class="track-num">5</span>
+                        <img src="music5.jpg" alt="">
+                        <span class="track-text">
+                            <span class="track-title">My Sweet Lord</span>
+                            <span class="track-artist">George Harrison</span>
+                        </span>
+                        <span class="track-album">All Things Must Pass</span>
+                    </button>
+                    
+                    <button class="track" type="button"
+                        data-spotify="https://open.spotify.com/intl-id/track/2idijP1bI3eqkU0gbVMdjU?si=fea3984e0a704b32">
+                        <span class="track-num">6</span>
+                        <img src="music6.jpg" alt="">
+                        <span class="track-text">
+                            <span class="track-title">I Can't Quit You Baby</span>
+                            <span class="track-artist">Led Zeppelin</span>
+                        </span>
+                        <span class="track-album">Led Zeppelin</span>
+                    </button>
+                    
+                    <button class="track" type="button"
+                        data-spotify="https://open.spotify.com/intl-id/track/0pNeVovbiZHkulpGeOx1Gj?si=af924a8850d54dd4">
+                        <span class="track-num">7</span>
+                        <img src="music7.jpg" alt="">
+                        <span class="track-text">
+                            <span class="track-title">Something</span>
+                            <span class="track-artist">The Beatles</span>
+                        </span>
+                        <span class="track-album">Abbey Road</span>
+                    </button>
+                
+                </div>
+            </div>
+            
+            <p id="music-note" class="music-note" hidden></p>
+            <div class="music-player"><div id="spotify-embed"></div></div>
+        </section>
+
         <section class="favorite-website">
             <h2>My Favorite Website to Explore</h2>
             
@@ -183,7 +316,7 @@
             
             </div>
         </section>
-        
+
         <section class="my-photo" id="galerie">
             <h2>Galerie</h2>
             
