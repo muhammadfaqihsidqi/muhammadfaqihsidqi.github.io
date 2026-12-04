@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,112 +17,131 @@
 <body>
 
     <main class="container">
-        
+
+        <!-- ========== INTRODUCTION ========== -->
         <section class="introduction">
-            
+
             <h1>Welcome to My Website</h1>
-            
+
             <div class="hero">
-                
+
                 <p class="hero-greeting">
-                    HELLO, WELCOME TO MY PROJECT PAGE 
+                    HELLO, WELCOME TO MY PROJECT PAGE
                 </p>
-                
+
                 <h2>
                     Hi, I'm <span>Faqih.</span>
                 </h2>
-                
+
                 <p class="hero-description">
                     I love Watching movies and enjoy
                     discovering new things. piacere!
                 </p>
-                
+
                 <div class="hero-buttons">
                     <a href="#favorite-movies" class="hero-btn primary">
                         Explore My Movies
                     </a>
-                    
+
                     <a href="#about-me" class="hero-btn secondary">
                         About Me
                     </a>
                 </div>
             </div>
-        
+
         </section>
 
-        
-<section class="interests">
+        <!-- ========== INTERESTS ========== -->
+        <section class="interests">
 
-    <h2>My Interests</h2>
+            <h2>My Interests</h2>
 
-    <div class="interest-grid">
+            <div class="interest-grid">
 
-        <div class="interest-card">
-            <h3>📚 Reading</h3>
-            <p>
-                I enjoy reading books and discovering stories.
-            </p>
-        </div>
+                <div class="interest-card">
+                    <h3>📚 Reading</h3>
+                    <p>
+                        I enjoy reading books and discovering stories.
+                    </p>
+                </div>
 
-        <div class="interest-card">
-            <h3>🎬 Watching Movies</h3>
-            <p>
-                I love watching movies, every movie.
-            </p>
-        </div>
+                <div class="interest-card">
+                    <h3>🎬 Watching Movies</h3>
+                    <p>
+                        I love watching movies, every movie.
+                    </p>
+                </div>
 
-        <div class="interest-card">
-            <h3>🎧 Listening to Music</h3>
-            <p>
-                I enjoy listening to music.
-            </p>
-        </div>
-    
-    </div>
+                <div class="interest-card">
+                    <h3>🎧 Listening to Music</h3>
+                    <p>
+                        I enjoy listening to music.
+                    </p>
+                </div>
 
-</section>
+            </div>
 
+        </section>
 
+        <!-- ========== FAVORITE MOVIES (PANORAMA SHELF) ========== -->
         <section class="movies" id="favorite-movies">
             <h2>My Favorite Movies</h2>
 
-            <div class="movie-row">
+            <div class="panorama">
 
-                <div class="movie-card" tabindex="0">
-                    <img src="amadeus.jpg"
-                         alt="Amadeus Movie Poster">
-                    <h3>Amadeus (1984)</h3>
+                <button class="pano-btn prev" type="button" aria-label="Previous movie">‹</button>
+
+                <div class="movie-row">
+
+                    <div class="movie-card" tabindex="0">
+                        <img src="amadeus.jpg" alt="Amadeus Movie Poster">
+                        <h3>Amadeus (1984)</h3>
+                    </div>
+
+                    <div class="movie-card" tabindex="0">
+                        <img src="lalaland.jpg" alt="La La Land Movie Poster">
+                        <h3>La La Land (2016)</h3>
+                    </div>
+
+                    <div class="movie-card" tabindex="0">
+                        <img src="abouttime.jpg" alt="About Time Movie Poster">
+                        <h3>About Time (2013)</h3>
+                    </div>
+
+                    <div class="movie-card" tabindex="0">
+                        <img src="fightclub.jpg" alt="Fight Club Movie Poster">
+                        <h3>Fight Club (1999)</h3>
+                    </div>
+
+                    <div class="movie-card" tabindex="0">
+                        <img src="50firstdates.jpg" alt="50 First Dates Movie Poster">
+                        <h3>50 First Dates (2004)</h3>
+                    </div>
+
                 </div>
 
-                <div class="movie-card" tabindex="0">
-                    <img src="lalaland.jpg"
-                         alt="La La Land Movie Poster">
-                    <h3>La La Land (2016)</h3>
-                </div>
-
-                <div class="movie-card" tabindex="0">
-                    <img src="abouttime.jpg"
-                         alt="About Time Movie Poster">
-                    <h3>About Time (2013)</h3>
-                </div>
+                <button class="pano-btn next" type="button" aria-label="Next movie">›</button>
 
             </div>
         </section>
 
+        <!-- ========== FAVORITE WEBSITE ========== -->
         <section class="favorite-website">
             <h2>My Favorite Website for Watching Movies</h2>
 
-            <a href="https://www.netflix.com" target="_blank">
+            <a href="https://www.netflix.com" target="_blank" rel="noopener">
                 Visit Netflix
             </a>
         </section>
 
+        <!-- ========== PHOTO ========== -->
         <section class="my-photo" id="about-me">
             <h2>My Photo</h2>
 
             <img src="profile.jpg" alt="My Profile Photo">
         </section>
 
+        <!-- ========== CONTACT ========== -->
         <section class="contact">
             <h2>Contact Me</h2>
 
@@ -136,6 +155,110 @@
         <p>© 2026 Faqih. All Rights Reserved.</p>
     </footer>
 
+    <!-- ========== PANORAMA SCRIPT (INFINITE LOOP) ========== -->
+    <script>
+        const row       = document.querySelector('.movie-row');
+        const originals = [...row.querySelectorAll('.movie-card')];
+        const COPIES    = 2;   // jumlah salinan di kiri & kanan
+
+        // ---- 1. Gandakan kartu agar bisa berputar tanpa ujung ----
+        function makeClones() {
+            return originals.map(card => {
+                const clone = card.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                clone.tabIndex = -1;
+                return clone;
+            });
+        }
+
+        for (let i = 0; i < COPIES; i++) {
+            const before = document.createDocumentFragment();
+            const after  = document.createDocumentFragment();
+            makeClones().forEach(c => before.appendChild(c));
+            makeClones().forEach(c => after.appendChild(c));
+            row.insertBefore(before, row.firstChild);
+            row.appendChild(after);
+        }
+
+        const cards = [...row.querySelectorAll('.movie-card')];
+
+        // ---- 2. Efek lengkung panorama ----
+        function curve() {
+            const center = row.scrollLeft + row.clientWidth / 2;
+            const half   = row.clientWidth / 2;
+
+            cards.forEach(card => {
+                const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                let d = (cardCenter - center) / half;   // -1 (kiri) ... 1 (kanan)
+                d = Math.max(-1.6, Math.min(1.6, d));
+
+                card.style.setProperty('--ry', (-d * 32) + 'deg');
+                card.style.setProperty('--z',  (-Math.abs(d) * 140) + 'px');
+                card.style.setProperty('--dim', 1 - Math.min(Math.abs(d), 1.2) * 0.5);
+            });
+        }
+
+        // ---- 3. Loop: lompat diam-diam ke set tengah ----
+        const first = originals[0];                       // kartu asli pertama
+        const stepW = () => cards[1].offsetLeft - cards[0].offsetLeft;
+        const setW  = () => stepW() * originals.length;   // lebar satu set film
+        const homeScroll = () =>
+            first.offsetLeft + first.offsetWidth / 2 - row.clientWidth / 2;
+
+        function jump(left) {
+            // matikan smooth & snap sebentar supaya lompatan tidak terlihat
+            row.style.scrollBehavior = 'auto';
+            row.style.scrollSnapType = 'none';
+            row.scrollLeft = left;
+            curve();
+            requestAnimationFrame(() => {
+                row.style.scrollBehavior = '';
+                row.style.scrollSnapType = '';
+            });
+        }
+
+        function normalize() {
+            const home = homeScroll();
+            const w    = setW();
+            let x = row.scrollLeft;
+            if (x < home - w / 2)      x += w;
+            else if (x > home + w / 2) x -= w;
+            else return;
+            jump(x);
+        }
+
+        let timer;
+        row.addEventListener('scroll', () => {
+            requestAnimationFrame(curve);
+            clearTimeout(timer);
+            timer = setTimeout(normalize, 120);   // jalan setelah geseran berhenti
+        }, { passive: true });
+
+        function init() {
+            jump(homeScroll());
+        }
+        window.addEventListener('load', init);
+        window.addEventListener('resize', init);
+        init();
+
+        // ---- 4. Tombol panah ----
+        document.querySelector('.pano-btn.prev').addEventListener('click', () => {
+            row.scrollBy({ left: -stepW(), behavior: 'smooth' });
+        });
+        document.querySelector('.pano-btn.next').addEventListener('click', () => {
+            row.scrollBy({ left: stepW(), behavior: 'smooth' });
+        });
+
+        // ---- 5. Keyboard (Tab / panah kiri-kanan) ----
+        originals.forEach(c => c.addEventListener('focus', () => {
+            c.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }));
+
+        row.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight') row.scrollBy({ left:  stepW(), behavior: 'smooth' });
+            if (e.key === 'ArrowLeft')  row.scrollBy({ left: -stepW(), behavior: 'smooth' });
+        });
+    </script>
+
 </body>
 </html>
-
