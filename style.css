@@ -783,3 +783,230 @@ footer {
         gap: 10px;
     }
 }
+
+.music {
+    padding: 30px 20px;
+    margin-bottom: 45px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.music:hover {
+    border-color: rgba(255, 235, 0, 0.25);
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.music-panel {
+    max-width: 860px;
+    margin: 25px auto 0;
+    overflow: hidden;
+    text-align: left;
+
+    background: rgba(8, 8, 14, 0.8);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.music-featured {
+    display: flex;
+    align-items: flex-end;
+    gap: 26px;
+    padding: 30px 28px 24px;
+
+    background: linear-gradient(180deg, rgba(255, 235, 0, 0.2), rgba(0, 0, 0, 0));
+}
+
+.music-cover-big {
+    flex: 0 0 auto;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
+}
+
+.featured-label {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #FFEB00;
+}
+
+.featured-title {
+    margin: 0 0 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(26px, 5vw, 48px);
+    line-height: 1.1;
+    color: #FFFFFF;
+}
+
+.featured-meta {
+    margin: 0 0 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #B3B3B3;
+}
+
+.featured-play {
+    width: 56px;
+    height: 56px;
+    padding-left: 4px;
+
+    border: none;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #000000;
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.featured-play:hover {
+    transform: scale(1.08);
+    background: #FFEB00;
+}
+
+.featured-play.playing {
+    background: #FFEB00;
+    box-shadow: 0 0 0 4px rgba(255, 235, 0, 0.3);
+}
+
+.track-list {
+    padding: 8px 12px 14px;
+}
+
+.track {
+    display: grid;
+    grid-template-columns: 40px 56px 1fr minmax(0, 0.8fr);
+    align-items: center;
+    gap: 14px;
+
+    width: 100%;
+    padding: 8px 12px;
+
+    background: none;
+    border: none;
+    border-radius: 8px;
+    color: inherit;
+    font-family: 'Nunito', sans-serif;
+    text-align: left;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.track:hover,
+.track:focus-visible {
+    background: rgba(255, 255, 255, 0.09);
+    outline: none;
+}
+
+.track-num {
+    text-align: center;
+    font-weight: 700;
+    color: #B3B3B3;
+}
+
+.track:hover .track-num {
+    font-size: 0;
+}
+
+.track:hover .track-num::before {
+    content: "▶";
+    font-size: 14px;
+    color: #FFFFFF;
+}
+
+.track img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.track-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.track-title {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.track-artist {
+    font-size: 14px;
+    color: #B3B3B3;
+}
+
+.track-album {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    color: #B3B3B3;
+}
+
+.track.playing .track-title,
+.track.playing .track-num {
+    color: #FFEB00;
+}
+
+.music-player {
+    max-width: 860px;
+    margin: 18px auto 0;
+}
+
+.music-player iframe {
+    border-radius: 12px;
+}
+
+.music-note {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: #FFEB00;
+}
+
+@media (max-width: 600px) {
+    .music {
+        padding: 25px 12px;
+        border-radius: 18px;
+    }
+
+    .music-featured {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 24px 16px 18px;
+    }
+
+    .music-cover-big {
+        width: 160px;
+        height: 160px;
+    }
+
+    .track {
+        grid-template-columns: 28px 48px 1fr;
+        gap: 10px;
+        padding: 8px;
+    }
+
+    .track-album {
+        display: none;
+    }
+}
